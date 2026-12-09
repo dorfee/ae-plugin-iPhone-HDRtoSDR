@@ -4,6 +4,12 @@ Converts the colour of iPhone HDR video (HLG, BT.2020) to standard SDR Rec.709 i
 
 It is made for the classic **unmanaged** workflow (Project Settings → Color → Working Color Space = **None**). In that mode After Effects shows iPhone HDR clips flat and washed out, because the pixels are still HLG-encoded. Drop this effect on the clip and you get a properly tone-mapped Rec.709 image.
 
+## Comparison
+
+![Comparison: left without the effect, right with iPhone HDR to SDR](docs/comparison.png)
+
+*Same iPhone HDR frame. Left: without the effect. Right: with **iPhone HDR to SDR** (default settings).*
+
 ## Features
 
 - **ITU-R BT.2446 Method A** tone mapping: the broadcast-standard HDR → SDR curve, the same algorithm as `tonemapping=bt.2446a` in FFmpeg/libplacebo
@@ -29,7 +35,12 @@ It is made for the classic **unmanaged** workflow (Project Settings → Color �
 1. Copy `iPhoneHDRtoSDR.aex` to
    `C:\Program Files\Adobe\Adobe After Effects <version>\Support Files\Plug-ins\`
    and restart After Effects.
-2. Project Settings → Color: **Working Color Space = None**, **Bit Depth = 16 bits per channel** (8 bpc causes banding).
+2. Project Settings → Color: **Working Color Space = None**, **Bit Depth = 16 or 32 bits per channel** (8 bpc causes banding).
+
+   ![After Effects Project Settings: Color Engine Adobe color managed, 32 bpc, Working Color Space None](docs/project-settings.png)
+
+   *Project settings used for the comparison above: Working Color Space = None, 32 bpc (float).*
+
 3. Apply **Effect → Color Correction → iPhone HDR to SDR** to the iPhone clip. Put it first in the effect stack.
 4. Render and tag the output as Rec.709.
 
