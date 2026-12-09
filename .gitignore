@@ -1,0 +1,12 @@
+﻿# Build output (publish .aex via GitHub Releases)
+build/
+dist/
+*.aex
+*.pdb
+*.obj
+*.exe
+
+# Visual Studio
+.vs/
+*.user
+x64/
